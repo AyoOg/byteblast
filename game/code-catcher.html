@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Catcher — ByteBlast</title>
+  <!-- Link the global styles first, then the game-specific styles on top -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="code-catcher.css">
+</head>
+<body class="game-page">
+
+  <!-- Back navigation -->
+  <nav class="game-nav">
+    <a href="../index.html" class="back-link">&#8592; ByteBlast</a>
+    <span class="game-nav__title">Code Catcher</span>
+  </nav>
+
+  <!-- HUD = Heads-Up Display. Shows score, lives, and level above the game. -->
+  <div class="hud">
+    <div class="hud__item">
+      <span class="hud__label">Score</span>
+      <span class="hud__value" id="score">0</span>
+    </div>
+    <div class="hud__item hud__item--center">
+      <span class="hud__label">Lives</span>
+      <span class="hud__value" id="lives">&#10084;&#10084;&#10084;</span>
+    </div>
+    <div class="hud__item hud__item--right">
+      <span class="hud__label">Level</span>
+      <span class="hud__value" id="level">1</span>
+    </div>
+  </div>
+
+  <!-- Canvas wrapper: holds the game canvas AND the overlay on top of it -->
+  <div class="canvas-wrapper">
+
+    <!--
+      The <canvas> is where the game is drawn.
+      JavaScript uses the Canvas 2D API to draw shapes and text on it.
+      width and height set the drawing resolution (600x500 pixels).
+    -->
+    <canvas id="gameCanvas" width="600" height="500"></canvas>
+
+    <!--
+      The overlay sits on top of the canvas using CSS positioning.
+      It shows the start screen and game over screen.
+      We hide it with JavaScript when the game begins.
+    -->
+    <div class="game-overlay" id="gameOverlay">
+      <div class="overlay-content">
+        <h2 class="overlay-title" id="overlayTitle">Code Catcher</h2>
+        <p class="overlay-message" id="overlayMessage">
+          Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to move the paddle.<br>
+          Catch the falling JavaScript keywords!
+        </p>
+        <button class="btn-primary" id="startBtn">Start Game</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Concept panel: shows what the caught keyword means -->
+  <div class="concept-panel" id="conceptPanel">
+    <div class="concept-panel__inner">
+      <span class="concept-panel__caught">You caught:</span>
+      <code class="concept-panel__keyword" id="conceptKeyword">—</code>
+      <p class="concept-panel__text" id="conceptText">
+        Catch a keyword to learn what it does!
+      </p>
+    </div>
+  </div>
+
+  <!--
+    The <script> tag is at the BOTTOM of <body> (not in <head>).
+    This ensures all the HTML elements above exist before
+    the JavaScript tries to find them with getElementById.
+    This is one of the most important beginner gotchas to know.
+  -->
+  <script src="code-catcher.js"></script>
+
+</body>
+</html>

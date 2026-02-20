@@ -1,0 +1,281 @@
+/* ===================================================
+   CODE CATCHER — Game Page Styles
+   code-catcher.css
+
+   This file adds styles on TOP of ../style.css.
+   The global styles handle fonts and colors.
+   This file handles game-specific layout and effects.
+   =================================================== */
+
+/* ===== GAME PAGE BODY ===== */
+.game-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+/* ===== BACK NAVIGATION ===== */
+.game-nav {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.back-link {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--color-secondary);
+}
+
+.game-nav__title {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--color-primary);
+  letter-spacing: 0.08em;
+}
+
+/* ===== HUD (Heads-Up Display) ===== */
+/*
+  The HUD sits above the canvas and shows game info.
+  We use flexbox to spread the three items across the full width.
+*/
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 600px;
+  max-width: 100%;
+  padding: 12px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.hud__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.hud__item--center {
+  align-items: center;
+}
+
+.hud__item--right {
+  align-items: flex-end;
+}
+
+.hud__label {
+  font-family: var(--font-display);
+  font-size: 0.45rem;
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud__value {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-text);
+  letter-spacing: 0.05em;
+}
+
+/* ===== CANVAS WRAPPER ===== */
+/*
+  position: relative here is critical.
+  It creates a "positioning context" for the overlay inside.
+  The overlay uses position: absolute, which positions relative
+  to the nearest ancestor with position: relative or absolute.
+*/
+.canvas-wrapper {
+  position: relative;
+  display: block;
+  line-height: 0; /* Removes tiny gap below canvas */
+}
+
+/* ===== GAME CANVAS ===== */
+#gameCanvas {
+  display: block;
+  background: #050510;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  /* Neon glow effect using box-shadow */
+  box-shadow: var(--glow-teal), 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 100%;
+}
+
+/* ===== GAME OVERLAY ===== */
+/*
+  This sits on top of the canvas by using absolute positioning.
+  top/left/right/bottom: 0 stretches it to fill the parent exactly.
+  The semi-transparent background lets you see the canvas behind it.
+  When the game starts, JavaScript hides this with display: none.
+*/
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 5, 16, 0.93);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 var(--radius) var(--radius);
+  border: 1px solid var(--color-border);
+  border-top: none;
+}
+
+.overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 32px;
+  text-align: center;
+}
+
+.overlay-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 3vw, 1.4rem);
+  color: var(--color-secondary);
+  text-shadow: var(--glow-teal);
+  line-height: 1.5;
+}
+
+.overlay-message {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+  max-width: 380px;
+}
+
+/* Keyboard key styling for the arrow key instructions */
+kbd {
+  display: inline-block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+/* ===== START / RESTART BUTTON ===== */
+.btn-primary {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--color-bg);
+  background: var(--color-secondary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-teal);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ===== CONCEPT PANEL ===== */
+/*
+  This panel appears below the canvas after catching a keyword.
+  It starts invisible (opacity: 0, shifted down 10px).
+  When JavaScript adds the .visible class, the transition
+  smoothly animates it into view.
+  This is CSS-driven animation triggered by a class toggle.
+*/
+.concept-panel {
+  width: 600px;
+  max-width: 100%;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* JavaScript adds this class to show the panel */
+.concept-panel.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.concept-panel__inner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.concept-panel__caught {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.concept-panel__keyword {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-yellow);
+  text-shadow: var(--glow-yellow);
+  letter-spacing: 0.05em;
+}
+
+.concept-panel__text {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+/* ===== RESPONSIVE: smaller screens ===== */
+@media (max-width: 640px) {
+  .hud {
+    width: 100%;
+    border-radius: 0;
+  }
+
+  #gameCanvas {
+    border-radius: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .game-overlay {
+    border-radius: 0;
+  }
+
+  .concept-panel {
+    width: 100%;
+    padding: 0 12px;
+  }
+}
